@@ -260,10 +260,13 @@ preserved.
   stays absent, because an absence has nothing else to defend it.
 - **`fallbackModel` matters because `model` is pinned.** With one model named
   and no chain, an overload is a stopped session rather than a slower one.
-- **`autoUpdatesChannel` is `stable`**, roughly a week behind and skipping
-  releases with major regressions. The machine had `latest`. Every other tool
-  here is pinned and checksum-verified; following `latest` for the tool doing
-  the work was the inconsistency.
+- **`autoUpdatesChannel` is `latest`, since #18.** It started as `stable`,
+  on the argument that every other tool here is pinned and checksum-verified.
+  On 2026-09-23 stable sat at 2.1.273 — the build this machine already ran — so
+  nothing newer could arrive through it while `latest` had 2.1.281. Auto-updates
+  stay off in `~/.claude.json`, so the channel only picks the target of a manual
+  `claude update`; the cost is builds without stable's settling period, and
+  `claude install stable` is the way back.
 - **`attribution` replaces `includeCoAuthoredBy`**, which the schema marks
   deprecated. Same intent, the key that still exists.
 - **`enabledPlugins` lists only the ones that are on.** A `false` entry is a
