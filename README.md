@@ -392,6 +392,17 @@ to live in a check rather
 than in the configuration it judges, and the second — after the single-slash
 rules above — where the shape of the failure was a rule that could not fire.
 
+**`Bash(rm -rf:*)` was removed on 2026-12-04, for the opposite failure: a rule
+that fires on the wrong thing.** A command-string prefix is evaded by `rm -fr`,
+`rm -r -f` or `find -delete`, so it never stopped a determined deletion — the
+argument the runbook already makes against `Bash(cat //mnt/c/...)` — while it
+did refuse every routine cleanup of a scratch or build directory, including a
+compound command whose `rm -rf` was the harmless half. What actually guards a
+deletion here is the `auto` mode classifier, which judges effect rather than
+spelling, and `guard-bash.sh`, which still refuses any `rm` aimed at `/mnt/c`.
+The git rules stay: `push --force`, `reset --hard` and `filter-*` have no
+equally common harmless spelling.
+
 ## What did not port
 
 Recorded rather than omitted, because a dropped setting that is written down is
