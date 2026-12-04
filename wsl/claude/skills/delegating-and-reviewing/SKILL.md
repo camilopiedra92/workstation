@@ -62,10 +62,12 @@ description: Use when spawning subagents or forks, splitting a plan across agent
   thousand-line house document is a large fraction of the budget spent before
   the first test; and *"do not run the full suite, run only these files"*.
   Check when the limit resets before relaunching, or you kill them again.
-- The file is also how you wait. Block on the artefact appearing
-  (`until [ -f <path> ]; do sleep 15; done`) rather than polling a message
-  channel: it survives the agent dying, and it stays out of your context
-  until you choose to read it.
+- The file is also how you wait. Block on the artefact appearing, with a
+  deadline (`timeout 45m bash -c 'until [ -f <path> ]; do sleep 15; done'`),
+  rather than polling a message channel: it stays out of your context until
+  you choose to read it. The deadline is not optional -- an agent that dies
+  (next bullet) never writes the file, so an unbounded wait hangs exactly
+  when something went wrong. On timeout, treat the agent as dead.
 - **An agent can die mid-task** -- a session limit, a crash -- leaving
   uncommitted work and no report. That tree is ambiguous: partially-applied
   work and a mutation nobody reverted look identical to `git status`, and
