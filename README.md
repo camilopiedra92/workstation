@@ -260,10 +260,13 @@ preserved.
   stays absent, because an absence has nothing else to defend it.
 - **`fallbackModel` matters because `model` is pinned.** With one model named
   and no chain, an overload is a stopped session rather than a slower one.
-- **`autoUpdatesChannel` is `stable`**, roughly a week behind and skipping
-  releases with major regressions. The machine had `latest`. Every other tool
-  here is pinned and checksum-verified; following `latest` for the tool doing
-  the work was the inconsistency.
+- **`autoUpdatesChannel` is `latest`, since #18.** It started as `stable`,
+  on the argument that every other tool here is pinned and checksum-verified.
+  On 2026-09-23 stable sat at 2.1.273 — the build this machine already ran — so
+  nothing newer could arrive through it while `latest` had 2.1.281. Auto-updates
+  stay off in `~/.claude.json`, so the channel only picks the target of a manual
+  `claude update`; the cost is builds without stable's settling period, and
+  `claude install stable` is the way back.
 - **`attribution` replaces `includeCoAuthoredBy`**, which the schema marks
   deprecated. Same intent, the key that still exists.
 - **`enabledPlugins` lists only the ones that are on.** A `false` entry is a
@@ -391,6 +394,21 @@ what surfaced it, hours later rather than months. That is the fifth defect here
 to live in a check rather
 than in the configuration it judges, and the second — after the single-slash
 rules above — where the shape of the failure was a rule that could not fire.
+
+**`Bash(rm -rf:*)` was removed on 2026-12-04, for the opposite failure: a rule
+that fires on the wrong thing.** A command-string prefix is evaded by `rm -fr`,
+`rm -r -f` or `find -delete`, so it never stopped a determined deletion — the
+argument the runbook already makes against `Bash(cat //mnt/c/...)` — while it
+did refuse every routine cleanup of a scratch or build directory, including a
+compound command whose `rm -rf` was the harmless half. What guards a deletion
+now is the `auto` mode classifier, which judges effect rather than spelling,
+and — for the host only, and only as a net for habitual shapes —
+`guard-bash.sh`, which refuses `rm` with a literal absolute `/mnt/c` path in
+any flag order. It does **not** catch `find /mnt/c/... -delete`, a `cd /mnt/c/...`
+followed by a relative `rm`, a `//mnt/c` spelling or a `../` path; measured by
+running the hook on 2026-12-04. The rule in `CLAUDE.md` is what holds there, as
+the hook's own header says. The git rules stay: `push --force`, `reset --hard` and
+`filter-*` have no equally common harmless spelling.
 
 ## What did not port
 
