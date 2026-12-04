@@ -192,7 +192,8 @@ these rules exist.
 ### What this step does not cover, and cannot
 
 These twenty rules are `Read(...)` rules. The repo's only `Bash(...)` deny rules
-guard destructive commands — `rm -rf`, force pushes, `filter-branch` — and none
+guard destructive commands — force pushes, `filter-branch`, `reset --hard`
+(an `rm -rf` rule was removed on 2026-12-04; see the README) — and none
 of them protects a credential path. A `cat` of a host credential file is not
 refused by anything in this repository.
 

@@ -397,11 +397,15 @@ that fires on the wrong thing.** A command-string prefix is evaded by `rm -fr`,
 `rm -r -f` or `find -delete`, so it never stopped a determined deletion — the
 argument the runbook already makes against `Bash(cat //mnt/c/...)` — while it
 did refuse every routine cleanup of a scratch or build directory, including a
-compound command whose `rm -rf` was the harmless half. What actually guards a
-deletion here is the `auto` mode classifier, which judges effect rather than
-spelling, and `guard-bash.sh`, which still refuses any `rm` aimed at `/mnt/c`.
-The git rules stay: `push --force`, `reset --hard` and `filter-*` have no
-equally common harmless spelling.
+compound command whose `rm -rf` was the harmless half. What guards a deletion
+now is the `auto` mode classifier, which judges effect rather than spelling,
+and — for the host only, and only as a net for habitual shapes —
+`guard-bash.sh`, which refuses `rm` with a literal absolute `/mnt/c` path in
+any flag order. It does **not** catch `find /mnt/c/... -delete`, a `cd /mnt/c/...`
+followed by a relative `rm`, a `//mnt/c` spelling or a `../` path; measured by
+running the hook on 2026-12-04. The rule in `CLAUDE.md` is what holds there, as
+the hook's own header says. The git rules stay: `push --force`, `reset --hard` and
+`filter-*` have no equally common harmless spelling.
 
 ## What did not port
 
